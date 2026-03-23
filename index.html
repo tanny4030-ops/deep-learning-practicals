@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Deep Learning Practical Code Copier</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+padding:40px;
+}
+
+h1{
+color:#333;
+margin-bottom:30px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+max-width:900px;
+margin:auto;
+}
+
+button{
+padding:15px;
+font-size:15px;
+border:none;
+border-radius:8px;
+background:#007BFF;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+<script>
+
+function copyCode(text){
+navigator.clipboard.writeText(text);
+alert("Code copied successfully!");
+}
+
+</script>
+</head>
+
+<body>
+
+<h1>Deep Learning Practicals</h1>
+<p>Click any practical to copy the full code</p>
+
+<div class="container">
+
+<button onclick="copyCode(p1a)">Practical 1A</button>
+<button onclick="copyCode(p1b)">Practical 1B</button>
+<button onclick="copyCode(p1c)">Practical 1C</button>
+<button onclick="copyCode(p1d)">Practical 1D</button>
+
+<button onclick="copyCode(p2)">Practical 2</button>
+<button onclick="copyCode(p3)">Practical 3</button>
+<button onclick="copyCode(p4)">Practical 4</button>
+<button onclick="copyCode(p5)">Practical 5</button>
+
+<button onclick="copyCode(p6a)">Practical 6A</button>
+<button onclick="copyCode(p6b)">Practical 6B</button>
+<button onclick="copyCode(p7)">Practical 7</button>
+<button onclick="copyCode(p8a)">Practical 8A</button>
+
+<button onclick="copyCode(p8b)">Practical 8B</button>
+<button onclick="copyCode(p8c)">Practical 8C</button>
+<button onclick="copyCode(p9a)">Practical 9A</button>
+<button onclick="copyCode(p9b)">Practical 9B</button>
+
+<button onclick="copyCode(p10a)">Practical 10A</button>
+<button onclick="copyCode(p10b)">Practical 10B</button>
+
+</div>
+
+<script>
+
+let p1a = `a = 10
+b = 3.33
+print("a= ",a)
+print("b= ",b)
+print("Type of a:",type(a))
+print("Type of b:",type(b))
+
+print("Addition =",(a+b))
+print("Subtraction =",(a-b))
+print("Multiplication =",(a*b))
+print("Division =",(a/b))
+`;
+
+let p1b = `import numpy as np
+#x = [1,2,3]
+#y = [4,5,6]
+x = np.array([1,2,3])
+y = np.array([5,6,7])
+print("Vector x=",x)
+print("Vector y=",y)
+
+print("Addition of Vectors :",np.add(x,y))
+print("Subtraction of Vectors :",np.subtract(x,y))
+print("Multiplication of Vectors :",np.multiply(x,y))
+print("Division of Vectors :",np.divide(x,y))
+`;
+
+let p1c = `import numpy as np
+m1 = np.matrix([
+    [1,2,3],
+    [2,6,4],
+    [8,1,9]
+])
+
+m2 = np.matrix([
+    [11,2,6],
+    [21,6,4],
+    [3,12,9]
+])
+
+print("Matrix 1 :")
+print(m1)
+print("Shape of Matrix 1 :",m1.shape)
+
+print("Matrix 2 :")
+print(m2)
+print("Shape of Matrix 2 :",m2.shape)
+
+print("Addition of Matrix :\n",np.add(m1,m2))
+print("Subtraction of Matrix :\n",np.subtract(m1,m2))
+print("Multiplication of Matrix :\n",np.multiply(m1,m2))
+
+print("Sum of Matrix m1 Elements :",m1.sum())
+print("Sum of Matrix m2 Elements :",m2.sum())
+
+print("Max of Matrix m1 Elements :",m1.max())
+print("Max of Matrix m2 Elements :",m2.max())
+
+print("Min of Matrix m1 Elements :",m1.min())
+print("Min of Matrix m2 Elements :",m2.min())
+
+print("Transpose of Matrix m1 :")
+print(m1.transpose())
+print("Transpose of Matrix m2 :")
+print(m2.transpose())
+
+print("Inverse of Matrix m1 :")
+print(np.linalg.inv(m1))
+print("Inverse of Matrix m2 :")
+print(np.linalg.inv(m2))
+`;
+
+let p1d = `import torch as t
+a = t.Tensor([26])
+
+print("Tensor a : ",a)
+print("Shape of Tensor a :",a.shape)
+print("Type of a :",type(a))
+`;
+
+let p2 = `import tensorflow as tf
+
+x = tf.constant([[1,2],[3,6],[2,7]])
+y = tf.constant([[1,4,2],[7,3,9]])
+
+print("Matrix x :", x)
+print("Matrix y :", y)
+
+print("Result :", tf.matmul(x,y))
+
+m = tf.random.uniform([2,2],3,10)
+
+print("Matrix :", m)
+
+v, vec = tf.linalg.eigh(m)
+
+print("Values :", v)
+print("Vectors :", vec)
+`;
+
+let p3 = `import numpy as np
+
+# matrices
+x = np.matrix([[1,2,3],[5,2,8],[7,1,10]])
+y = np.matrix([[1,2,3],[5,6,3],[9,1,8]])
+
+print("Matrix x =")
+print(x)
+print("Shape =", x.shape)
+
+print("Matrix y =")
+print(y)
+print("Shape =", y.shape)
+
+# addition
+print("x + 2")
+print(x+2)
+
+print("x + y")
+print(x+y)
+
+# sum
+print("Sum x")
+print(x.sum())
+
+print("Sum y")
+print(y.sum())
+
+# vector addition
+v = [1,2,3]
+print("x + v")
+print(x+v)
+
+# scalar multiplication
+print("x * 4")
+print(x*4)
+
+# matrix multiplication
+a = np.matrix([[1,2],[4,3]])
+b = np.matrix([[1,2,6],[3,1,3]])
+
+print("a * b")
+print(a*b)
+
+# transpose
+print("Transpose")
+print(b.T)
+
+# inverse
+c = np.matrix([[1,2,3],[0,1,4],[5,6,0]])
+print("Inverse")
+print(np.linalg.inv(c))
+`;
+
+let p4 = `import numpy as np
+from keras.models import Sequential
+from keras.layers import Dense
+
+model = Sequential()
+
+model.add(Dense(2, input_dim=2, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+model.compile(loss='binary_crossentropy', optimizer='adam')
+
+X = np.array([[0,0],[0,1],[1,0],[1,1]])
+Y = np.array([0,1,1,0])
+
+model.fit(X,Y,epochs=500)
+
+print(model.predict(X))
+`;
+
+let p5 = `import numpy as np
+from keras.models import Sequential
+from keras.layers import Dense
+
+# tiny dataset
+X = np.array([[6,148,72,35,0,33.6,0.627,50],
+              [1,85,66,29,0,26.6,0.351,31],
+              [8,183,64,0,0,23.3,0.672,32],
+              [1,89,66,23,94,28.1,0.167,21]])
+Y = np.array([1,0,1,0])
+
+# model
+model = Sequential([
+    Dense(12,input_dim=8,activation='relu'),
+    Dense(8,activation='relu'),
+    Dense(1,activation='sigmoid')
+])
+
+model.compile(loss='binary_crossentropy',optimizer='adam',metrics=['accuracy'])
+model.fit(X,Y,epochs=150,verbose=0)  # no epoch output
+
+# accuracy and predictions
+print("Accuracy:", model.evaluate(X,Y,verbose=0)[1]*100)
+print("Predictions:", model.predict(X))
+`;
+
+let p6a = `import numpy as np
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+# Data
+X = np.array([[1],[2],[3],[4],[5]])
+y = np.array([30000,35000,40000,45000,50000])
+print("Input:", X)
+print("Output:", y)
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+
+# Ridge Regression (L2)
+model = Ridge(alpha=1.0)
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Results
+print("Predicted Salary:", y_pred)
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("Coefficient:", model.coef_)
+print("Intercept:", model.intercept_)
+`;
+
+let p6b = `from sklearn.linear_model import Lasso
+from sklearn.metrics import mean_squared_error
+
+# Lasso Regression (L1)
+lasso = Lasso(alpha=0.1)
+lasso.fit(X_train, y_train)
+
+# Prediction
+y_pred = lasso.predict(X_test)
+
+# Results
+print("Predicted Salary:", y_pred)
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("Coefficient:", lasso.coef_)
+print("Intercept:", lasso.intercept_)
+`;
+
+let p7 = `from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.model_selection import train_test_split
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+X_train = StandardScaler().fit_transform(X_train)
+X_test = StandardScaler().fit_transform(X_test)
+
+X_train = PCA(n_components=2).fit_transform(X_train)
+X_test = PCA(n_components=2).fit_transform(X_test)
+
+print("X_train after PCA:", X_train)
+print("X_test after PCA:", X_test)
+`;
+
+let p8a = `#Given inputs
+x1= 0.2
+x2 = 0.5
+
+#Given weights
+w11 = 0.3
+w21 = -0.1
+w12 = 0.2
+w22 = 0.5
+
+#Calculate net inputs
+yin1 = x1 * w11 + x2 * w21
+yin2 = x1 * w12 + x2 * w22
+
+#Bipolar activation function
+def bipolar_activation(net):
+  if net >= 0:
+    return 1
+  else:
+    return -1
+
+#Calculate outputs
+y1 = bipolar_activation(yin1)
+y2 = bipolar_activation(yin2)
+
+#Display results
+print("Net input yin1 =", yin1)
+print("Net input yin2 =", yin2)
+print("Output y1 =", y1)
+print("Output y2 =", y2)
+`;
+
+let p8b = `#Given values
+x = 0.6
+w = 0.8
+b = -0.2
+
+#Calculate net input
+yin = x * w + b
+
+#Binary activation function
+def binary_activation(net):
+  if net >= 0:
+    return 1
+  else:
+    return 0
+
+#Output
+y = binary_activation(yin)
+
+print("Net input (yin) =",yin)
+print("Output (y) =",y)
+`;
+
+let p8c = `import math
+
+#Inputs
+x1 = 0.6
+x2 = 0.4
+
+#Weights
+w1 = 0.8
+w2 = -0.5
+
+#Bias
+b = 0.2
+
+#Net input calculation
+yin = x1 * w1 + x2 * w2 + b
+
+#Binary Sigmoid Activation
+def binary_sigmoid(net):
+  return 1 / (1 + math.exp(-net))
+
+#Bipolar Sigmoid Activation
+def bipolar_sigmoid(net):
+  return (2 / (1 + math.exp(-net))) - 1
+
+#Outputs
+output_binary = binary_sigmoid(yin)
+output_bipolar = bipolar_sigmoid(yin)
+
+#Display results
+print("Net Input (yin) =",yin)
+print("Output using Binary Sigmoid =", output_binary)
+print("Output using Bipolar Sigmoid =", output_bipolar)
+`;
+
+let p9a = `# AND gate using Hebbian learning
+
+# Inputs and targets
+X1, X2 = [-1, -1, 1, 1], [-1, 1, -1, 1]
+Y = [-1, -1, -1, 1]
+
+# Initialize weights and bias
+w1 = w2 = b = 0
+
+# Training (Hebbian rule)
+for i in range(4):
+    w1 += X1[i]*Y[i]
+    w2 += X2[i]*Y[i]
+    b  += Y[i]
+
+# Activation function
+def act(net):
+    return 1 if net>=0 else -1
+
+# Testing
+for i in range(4):
+    net = X1[i]*w1 + X2[i]*w2 + b
+    print("Input:", [X1[i], X2[i]], "Output:", act(net))
+`;
+
+let p9b = `import numpy as np
+
+#Bipolar OR gate dataset
+X = np.array([
+    [-1, -1],
+    [-1, 1],
+    [1, -1],
+    [1, 1]
+])
+
+T = np.array([-1, 1, 1, 1])  #Target outputs
+
+#Initialize weights and bias
+weights = np.zeros(2)
+bias = 0
+learning_rate = 0.1
+epochs = 10
+
+#Training using Delta Rule
+for epoch in range(epochs):
+  for i in range(len(X)):
+    net = np.dot(X[i], weights) + bias
+    error = T[i] - net
+
+    #Update weights and bias
+    weights = weights + learning_rate * error * X[i]
+    bias = bias + learning_rate * error
+
+print("Final Weights:", weights)
+print("Final Bias:", bias)
+
+#Testing Phase ( using Sign Activation)
+def activation(net):
+  return 1 if net >= 0 else -1
+
+print("\nTesting OR Gate using Delta Rule Network")
+
+for i in range(len(X)):
+  net = np.dot(X[i],weights) + bias
+  output = activation(net)
+  print(f"Input: {X[i]} Output: {output}")
+`;
+
+let p10a = `import numpy as np
+
+# OR Gate Dataset
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+T = np.array([0, 1, 1, 1])
+
+# Initialize weights and bias
+np.random.seed(0)
+w = np.random.randn(2)
+b = np.random.randn()
+learning_rate = 0.5
+epochs = 1000
+
+# Sigmoid function
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+# Training using Gradient Descent
+for epoch in range(epochs):
+    total_error = 0
+
+    for i in range(len(X)):
+        # Forward pass
+        yin = np.dot(X[i], w) + b
+        y = sigmoid(yin)
+
+        # Error
+        error = T[i] - y
+        total_error += 0.5 * error**2
+
+        # Gradient (delta)
+        delta = error * y * (1 - y)
+
+        # Update weights and bias
+        w = w + learning_rate * delta * X[i]
+        b = b + learning_rate * delta
+
+    # Optional: print loss every 200 epochs
+    if epoch % 200 == 0:
+        print(f"Epoch {epoch}, Loss = {total_error}")
+
+print("\nFinal Weights:", w)
+print("Final Bias:", b)
+
+# Testing
+print("\nPredicted Outputs:")
+for i in range(len(X)):
+    yin = np.dot(X[i], w) + b
+    y = sigmoid(yin)
+    print(X[i], "→", round(float(y), 3))
+`;
+
+let p10b = `#Step 1: Import required libraries
+from keras.models import Sequential
+from keras.layers import Dense
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.datasets import make_blobs
+print("All libraries are imported !!!")
+
+#Step2 : Read Dataset(make_blobs)
+
+X, Y = make_blobs(n_samples=100, n_features=2, centers=2, random_state=1)
+scalar = MinMaxScaler()
+scalar.fit(X)
+X = scalar.transform(X)
+print("X=")
+print(X)
+print("Y=")
+print(Y)
+
+#Step3 : Model Creation(Sequential Model)
+
+model = Sequential()
+model.add(Dense(4, input_dim=2, activation='relu'))
+model.add(Dense(4, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+print("model is created !!!")
+print(model)
+
+print("Model Summary")
+print(model.summary())
+
+#Step4 : Model Compilation and training
+
+model.compile(loss='binary_crossentropy', optimizer='adam')
+model.fit(X, Y, epochs=500)
+print("Model is trained !!!")
+
+#Step5 : Model Testing
+
+Xnew, Yreal = make_blobs(n_samples=3, centers=2, n_features=2, random_state=1)
+Xnew = scalar.transform(Xnew)
+Ynew = (model.predict(Xnew) > 0.5).astype("int32")
+for i in range(len(Xnew)):
+    print("X=%s, Predicted=%s, Desired=%s"%(Xnew[i], Ynew[i], Yreal[i]))
+`;
+
+</script>
+
+</body>
+</html>
